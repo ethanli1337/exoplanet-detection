@@ -1,5 +1,17 @@
 import lightkurve as lk 
 import pandas as pd
+import matplotlib.pyplot as plt
+
+data = pd.read_csv("data/raw/exoTrain.csv")
+
+print(data.head())
+print(data.shape)
+print(data.columns)
+
+
+
+
+
 
 # Search for Kepler-10
 # search = lk.search_lightcurve(
@@ -9,13 +21,20 @@ import pandas as pd
 
 # print(search)
 
-# lc_collection = search.download_all()
+# # lc_collection = search.download_all()
+
 
 # lc = search[0].download()
 
 # lc.remove_nans().flatten()
 
-# lc.plot()
+# # lc.plot()
+
+# df = lc.to_table().to_pandas()
+
+# df["time"] = lc.time.value 
+
+# df.to_csv("data/raw/kepler10.csv", index=False)
 
 # lc.to_table().to_pandas().to_csv(
 #     "data/raw/kepler10.csv",
@@ -24,11 +43,19 @@ import pandas as pd
 
 # print("Data downloaded and saved!")
 
-lc = pd.read_csv("data/raw/kepler10.csv")
+# lc = pd.read_csv("data/raw/kepler10.csv")
 
-print(lc.head())
+# print(lc.head())
 
-# time = lc["time"].to_numpy()
-print(lc.columns.to_list())
-flux = lc["flux"].to_numpy()
-print(lc.time[:5])
+# # time = lc["time"].to_numpy()
+# print(lc.columns.to_list())
+# flux = lc["flux"].to_numpy()
+
+# plt.figure(figsize=(12, 5))
+# plt.plot(lc["time"], lc["flux"])
+
+# plt.xlabel("Time (BJD - 2454833)")
+# plt.ylabel("Flux")
+# plt.title("Kepler-10 Light Curve")
+
+# plt.show()
