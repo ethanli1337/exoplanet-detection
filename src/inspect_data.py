@@ -5,14 +5,34 @@ file_path = "data/raw/train-00000-of-00008"
 
 dataset = tf.data.TFRecordDataset(file_path)
 
-for record in dataset.take(1):
+
+X = []
+y = []
+
+
+for record in dataset:
     example = tf.train.Example()
     example.ParseFromString(record.numpy())
 
-    # print(example)
+    features = example.features.feature 
+
+    global_view = np.array(features["global_view"].float_list.value)
+
+    local_view = np.array(features["locla_view"].float_list.value)
+
+    inputs = np.concatenate((global_view, local_view))
+
+    label = features["av_training_set"].bytes_list.value[0].decode("utf-8")
+
+    X.append(inputs)
+    y.append(label)
+
+X = np.array(X, dtype=np.float32)
+y = np.array(y)
 
 # for key, feature in example.features.feature.items():
 #     print(key, feature.WhichOneof("kind"))
 
 # global_view = example.features.feature["global_view"].float_list.value
 # global_view = np.array(global_view)
+# print(global_view)
