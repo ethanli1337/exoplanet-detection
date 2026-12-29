@@ -8,10 +8,17 @@ print(data.head())
 print(data.shape)
 print(data.columns)
 
+# plt.figure(figsize=(12, 6))
 
+# for i in range(5):
+#     flux = data.iloc[i, 1:].to_numpy()
+#     plt.plot(flux, label=f"Star {i + 1}")
 
-
-
+# plt.xlabel("Measurement Index")
+# plt.ylabel("Flux")
+# plt.title("Light Curves of 5 Stars")
+# plt.legend()
+# plt.show()
 
 # Search for Kepler-10
 # search = lk.search_lightcurve(
