@@ -1,35 +1,46 @@
 import tensorflow as tf
 import numpy as np 
 
-file_path = "data/raw/train-00000-of-00008"
-
-dataset = tf.data.TFRecordDataset(file_path)
 
 
-X = []
-y = []
+def load_astronet_data(path):
+
+    dataset = tf.data.TFRecordDataset(path)
+
+    X = []
+    y = []
+
+    for record in dataset:
+
+        example = tf.train.Example()
+        example.ParseFromString(record.numpy())
+
+        features = example.features.feature 
+
+        global_view = np.array(features["global_view"].float_list.value, dtype=np.float32)
+
+        local_view = np.array(features["local_view"].float_list.value, dtype=np.float32)
+
+        inputs = np.concatenate((global_view, local_view))
+
+        label = features["av_training_set"].bytes_list.value[0].decode("utf-8")
+
+        X.append(inputs)
+        y.append(label)
+
+    X = np.array(X, dtype=np.float32)
+    y = np.array(y)
+
+    return X, y
 
 
-for record in dataset:
-    example = tf.train.Example()
-    example.ParseFromString(record.numpy())
 
-    features = example.features.feature 
 
-    global_view = np.array(features["global_view"].float_list.value)
 
-    local_view = np.array(features["locla_view"].float_list.value)
+# print(np.unique(y, return_counts=True))
 
-    inputs = np.concatenate((global_view, local_view))
-
-    label = features["av_training_set"].bytes_list.value[0].decode("utf-8")
-
-    X.append(inputs)
-    y.append(label)
-
-X = np.array(X, dtype=np.float32)
-y = np.array(y)
-
+# print(X.shape)
+# print(y.shape)
 # for key, feature in example.features.feature.items():
 #     print(key, feature.WhichOneof("kind"))
 

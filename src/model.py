@@ -3,12 +3,12 @@ import torch.nn as nn
 
 
 class ExoplanetModel(nn.Module):
-    def __init__(self, input_size=3197):
+    def __init__(self, input_size=2202):
         super().__init__()
 
         self.fc1 = nn.Linear(input_size, 256)
         self.fc2 = nn.Linear(256, 128)
-        self.fc3 = nn.Linear(128, 2)
+        self.fc3 = nn.Linear(128, 3)
 
         self.relu = nn.ReLU()
 
